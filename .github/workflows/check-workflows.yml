@@ -1,0 +1,31 @@
+name: Check Workflows
+
+on:
+  push:
+    branches: [main]
+  # Every pull request, with no path filter, so the check can be required.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  # Cancel only superseded pull request runs: every push to main is checked.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  workflows:
+    name: Workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # actionlint finds mistakes, and zizmor finds security problems.
+      - name: Check the workflows
+        uses: famiglio/cantrips/actions/check-workflows@3d2141b8a98cac87f5a4d48913f36febea67d1c3 # v0.5.0

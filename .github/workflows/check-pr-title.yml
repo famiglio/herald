@@ -1,0 +1,48 @@
+name: Check PR Title
+
+on:
+  # Every pull request, and again when its title changes.
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  # The Git hooks are not needed in CI.
+  LEFTHOOK: 0
+
+jobs:
+  pr-title:
+    name: PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      # The whole history, to read every commit of the pull request.
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: famiglio/cantrips/actions/setup-pnpm@3d2141b8a98cac87f5a4d48913f36febea67d1c3 # v0.5.0
+
+      # Pull requests are squash-merged, so the title becomes the commit
+      # message: check it with the same Commitlint configuration as the
+      # commit-msg hook. The title goes through env, never into the script.
+      - name: Check the pull request title with Commitlint
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "${PR_TITLE}" | pnpm exec commitlint --verbose
+
+      - name: Check the pull request commit messages with Commitlint
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: pnpm exec commitlint --verbose --from "${PR_BASE_SHA}" --to "${PR_HEAD_SHA}"

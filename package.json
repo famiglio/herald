@@ -21,6 +21,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    ".cmd:commitlint": "pnpm exec commitlint --verbose",
     ".cmd:eslint": "pnpm exec eslint --no-warn-ignored",
     ".cmd:prettier": "pnpm exec prettier --ignore-unknown",
     ".cmd:tsc": "pnpm exec tsc",
@@ -28,6 +29,7 @@
     "fmt": "pnpm run .cmd:prettier . --check",
     "fmt:fix": "pnpm run .cmd:prettier . --write",
     "lint": "pnpm run .cmd:eslint .",
+    "lint:commit": "pnpm run .cmd:commitlint --from origin/main --to HEAD",
     "lint:fix": "pnpm run .cmd:eslint --fix .",
     "lint:types": "pnpm run .cmd:tsc --project tsconfig.json && pnpm run .cmd:tsc --project tests",
     "lint+fmt:check": "pnpm run lint && pnpm run fmt",
@@ -36,7 +38,9 @@
     "test:coverage": "pnpm run .cmd:vitest run --coverage"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
     "@eslint/json": "^2.1.2",
+    "@famiglio/commitlint-config": "^6.0.0",
     "@famiglio/eslint-plugin": "^6.0.0",
     "@famiglio/prettier-config": "^6.0.0",
     "@famiglio/typescript-config": "^6.0.0",
