@@ -155,3 +155,14 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Secrets and keys (rede: repository/complete-gitignore)
+*.pem
+*.key
+*.p12
+.env.keys
+.env.keys.*
+
+# Claude Code: personal files
+.claude/settings.local.json
+CLAUDE.local.md

@@ -1,0 +1,24 @@
+{
+  "enabledPlugins": {
+    "rede@famiglio": true
+  },
+  "extraKnownMarketplaces": {
+    "famiglio": {
+      "source": {
+        "source": "github",
+        "repo": "famiglio/rede"
+      },
+      "autoUpdate": true
+    }
+  },
+  "permissions": {
+    "ask": [
+      "Bash(gh pr merge:*)",
+      "Bash(gh release:*)",
+      "Bash(gh workflow run:*)",
+      "Bash(gh api:*)",
+      "Bash(git tag:*)"
+    ],
+    "deny": ["Read(**/*.pem)", "Bash(gh secret:*)"]
+  }
+}

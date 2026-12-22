@@ -1,0 +1,61 @@
+# Default: let Git detect text files, store them with LF, and check them out with LF
+# on every platform, whatever the contributor's core.autocrlf setting.
+* text=auto eol=lf
+
+# Windows-only scripts need CRLF to run correctly under cmd.exe.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Language-aware diff hunks (better function/section headers in `git diff`).
+*.md text diff=markdown
+*.css text diff=css
+*.scss text diff=css
+*.html text diff=html
+*.sh text eol=lf diff=bash
+
+# SVG is XML text: keep it diffable and normalized.
+*.svg text
+
+# Images
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.bmp binary
+
+# Fonts
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+
+# Documents
+*.pdf binary
+
+# Audio and video
+*.mp3 binary
+*.mp4 binary
+*.webm binary
+*.ogg binary
+*.wav binary
+
+# Archives
+*.zip binary
+*.gz binary
+*.tgz binary
+*.7z binary
+
+# Lock files: mark generated for GitHub UI/language stats while keeping text diffs readable.
+# JavaScript / TypeScript
+pnpm-lock.yaml linguist-generated=true
+package-lock.json linguist-generated=true
+npm-shrinkwrap.json linguist-generated=true
+yarn.lock linguist-generated=true
+bun.lock linguist-generated=true
+bun.lockb binary linguist-generated=true
+deno.lock linguist-generated=true
+
