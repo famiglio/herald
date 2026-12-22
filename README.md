@@ -13,13 +13,19 @@ anything: a person does that.
 
 ## Status
 
-Planned. This repository has no code yet, and the service does not run. The
+In progress. The project has its tools and tests, and the service does not
+run yet. The
 plan is in the [issues](https://github.com/famiglio/herald/issues).
 
 ## Set up
 
-There is nothing to install yet. [Contributing](CONTRIBUTING.md) will have the
-setup guide when the project has code.
+1. Install Node.js, in the version of `.nvmrc`, and pnpm, in the version of
+   `packageManager` in `package.json`.
+2. Run `pnpm install`.
+3. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. They end
+   without errors.
+
+[Contributing](CONTRIBUTING.md) lists every script.
 
 ## License
 
