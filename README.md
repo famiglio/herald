@@ -1,5 +1,7 @@
 # Herald
 
+![famiglio/herald: a glowing neon bird that blows a golden trumpet, next to the name herald and the words "Short-lived release tokens for GitHub Actions, without sharing the key."](assets/banner.png)
+
 Herald gives a GitHub Actions workflow a token of the `famiglio-herald` GitHub
 App, for its own repository only. The workflow proves who it is with its GitHub
 OIDC token. It needs no stored secret, and the private key of the app stays in
