@@ -4,4 +4,6 @@
   "compilerOptions": {
     "allowImportingTsExtensions": true,
   },
+  // The preset files, and the Vercel Function in api/.
+  "include": ["src/**/*", "scripts/**/*", "*.config.ts", "api/**/*"],
 }

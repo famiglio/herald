@@ -6,6 +6,7 @@
 
 import type { Logger } from 'pino';
 
+import { SigningError } from './app-jwt.ts';
 import {
   IdentityError,
   type IdentityOptions,
@@ -193,6 +194,19 @@ function handleError(
       title: error.status === 401 ? 'Not authenticated' : titleOf(error.status),
       detail: error.message,
       reason: error.reason,
+    });
+  }
+
+  if (error instanceof SigningError) {
+    log.error(
+      { ...run, result: 'failed', reason: 'signing', err: error },
+      'token request done',
+    );
+    return problemResponse(traceId, {
+      status: 502,
+      title: 'The key service did not answer as expected',
+      detail: 'Herald could not create the token. Try again later.',
+      reason: 'signing',
     });
   }
 

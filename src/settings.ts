@@ -19,6 +19,14 @@ export interface Settings {
   How many tokens one repository can get in one minute, in one instance.
   */
   readonly rateLimitPerMinute: number;
+  /**
+  The ID of the Vercel KMS issuer that has the private key of the app.
+  */
+  readonly kmsIssuerId: string;
+  /**
+  The client ID of the GitHub App.
+  */
+  readonly appClientId: string;
 }
 
 /**
@@ -66,10 +74,31 @@ export function readSettings(
     problems,
   );
 
+  const kmsIssuerId = readPattern(
+    'HERALD_KMS_ISSUER_ID',
+    env['HERALD_KMS_ISSUER_ID'],
+    /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/u,
+    'the ID of the KMS issuer, such as 71489803-918f-458e-8879-63092bc12c22',
+    problems,
+  );
+  const appClientId = readPattern(
+    'HERALD_APP_CLIENT_ID',
+    env['HERALD_APP_CLIENT_ID'],
+    /^Iv[\w.]{4,60}$/u,
+    'the client ID of the GitHub App, such as Iv23liExample',
+    problems,
+  );
+
   if (problems.length > 0) {
     throw new SettingsError(problems);
   }
-  return { audience, allowedOwnerIds, rateLimitPerMinute };
+  return {
+    audience,
+    allowedOwnerIds,
+    rateLimitPerMinute,
+    kmsIssuerId,
+    appClientId,
+  };
 }
 
 /**
@@ -149,4 +178,31 @@ function readRateLimit(value: string | undefined, problems: string[]): number {
     return DEFAULT_RATE_LIMIT_PER_MINUTE;
   }
   return limit;
+}
+
+/**
+ * Reads a required setting that must match a pattern.
+ * @param name - The name of the environment variable.
+ * @param value - Its value.
+ * @param pattern - The pattern that a valid value matches.
+ * @param expected - What the value is, with an example, for the problem.
+ * @param problems - The list that gets a problem, if any.
+ * @returns The value, or an empty string when it is missing or wrong.
+ */
+function readPattern(
+  name: string,
+  value: string | undefined,
+  pattern: RegExp,
+  expected: string,
+  problems: string[],
+): string {
+  if (value === undefined || value === '') {
+    problems.push(`${name} is missing. Set it to ${expected}.`);
+    return '';
+  }
+  if (!pattern.test(value)) {
+    problems.push(`${name} must be ${expected}.`);
+    return '';
+  }
+  return value;
 }
