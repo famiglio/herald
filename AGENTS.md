@@ -9,13 +9,16 @@ the app never leaves the service.
 
 It is for the Famiglio repositories, and for other accounts that we allow.
 
-The service is planned. This repository has no code yet. The plan is in the
-GitHub issues of `famiglio/herald`.
+The service is in progress: the project has its tools, and no endpoint yet.
+The plan is in the GitHub issues of `famiglio/herald`.
 
 ## Commands
 
-None yet. The project has no `package.json`, so there is nothing to install,
-check or test. Add the commands here when they exist.
+- Install: `pnpm install`
+- Check the lint and the format: `pnpm lint+fmt:check`
+- Fix the lint and the format: `pnpm lint+fmt:fix`
+- Check the types: `pnpm lint:types`
+- Run the tests: `pnpm test`
 
 ## Standards
 

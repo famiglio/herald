@@ -1,0 +1,9 @@
+# Files that tools write, or that must keep their exact text
+**/LICENSE*
+**/CHANGELOG.md
+**/pnpm-lock.yaml
+**/dist/**
+**/coverage/**
+
+# Exact copies of the rede standards, which this project must not edit
+docs/standards/**

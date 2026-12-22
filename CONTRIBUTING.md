@@ -4,8 +4,25 @@ Thank you for your help with Herald.
 
 ## Set up
 
-The project has no code yet, so there is nothing to install or check. This
-guide will list the tools, the install command and the checks when they exist.
+1. Install Node.js, in the version of `.nvmrc`, and pnpm, in the version of
+   `packageManager` in `package.json`.
+2. Run `pnpm install`.
+3. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. They end
+   without errors.
+
+## Scripts
+
+| Script                | What it does                           | Changes files |
+| --------------------- | -------------------------------------- | ------------- |
+| `pnpm lint`           | Checks the code with ESLint            | No            |
+| `pnpm lint:fix`       | Fixes what ESLint can fix              | Yes           |
+| `pnpm fmt`            | Checks the format with Prettier        | No            |
+| `pnpm fmt:fix`        | Formats the files with Prettier        | Yes           |
+| `pnpm lint+fmt:check` | Runs `lint`, then `fmt`                | No            |
+| `pnpm lint+fmt:fix`   | Runs `lint:fix`, then `fmt:fix`        | Yes           |
+| `pnpm lint:types`     | Checks the types with TypeScript       | No            |
+| `pnpm test`           | Runs the tests                         | No            |
+| `pnpm test:coverage`  | Runs the tests, and shows the coverage | No            |
 
 ## Make a change
 

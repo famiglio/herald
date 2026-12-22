@@ -1,0 +1,12 @@
+allowedDeprecatedVersions:
+  # Required by @eslint/shell, through @famiglio/eslint-plugin; remove once
+  # @eslint/shell replaces mvdan-sh.
+  mvdan-sh: 0.10.1
+
+# Wait one day before installing a new version: most harmful versions are
+# found and removed within a few hours.
+minimumReleaseAge: 1440
+
+# Packages that may run install scripts, each with the reason. Add one only
+# after a person approves it.
+allowBuilds: {}
