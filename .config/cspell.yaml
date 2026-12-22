@@ -1,0 +1,17 @@
+$schema: https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json
+version: '0.2'
+
+import:
+  - '@famiglio/cspell-config/configs/recommended'
+
+dictionaryDefinitions:
+  - name: project-words
+    path: './cspell/project-words.txt'
+    addWords: true
+
+dictionaries:
+  - project-words
+
+ignorePaths:
+  - '.config/cspell/**'
+  - 'docs/standards/**/!(*.local).md'
