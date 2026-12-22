@@ -9,9 +9,10 @@ the app never leaves the service.
 
 It is for the Famiglio repositories, and for other accounts that we allow.
 
-The service is in progress: `api/token.ts` is the Vercel Function that answers
-`POST /token`, and it is not deployed yet. `.env.example` lists its settings,
-and `docs/deploy.md` has the steps of the deploy.
+The service runs on Vercel at `https://herald-virid.vercel.app`.
+`api/token.ts` is the Vercel Function that answers `POST /token`, and
+`public/` is the static page at `/`, with no JavaScript. `.env.example` lists
+the settings, and `docs/deploy.md` has the steps of the deploy.
 The plan is in the GitHub issues of `famiglio/herald`.
 
 ## Commands

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Herald · release tokens for GitHub Actions</title>
+    <meta
+      name="description"
+      content="Herald gives a GitHub Actions workflow a one-hour token of the famiglio-herald GitHub App, for its own repository only. The private key of the app never leaves the service."
+    />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the content</a>
+
+    <header class="hero">
+      <img
+        class="hero-logo"
+        src="/logo.webp"
+        width="160"
+        height="160"
+        alt="Herald's logo: a neon bird that blows a trumpet"
+      />
+      <div>
+        <p class="eyebrow">famiglio-herald</p>
+        <h1>Herald</h1>
+        <p class="tagline">
+          The familiar who carries your release tokens. Your workflow whispers
+          its name, Herald reads the sigils, and conjures a token that lives one
+          hour, for one repository.
+        </p>
+        <p class="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span
+            >The service answers <code>POST /token</code> at this address.</span
+          >
+        </p>
+      </div>
+    </header>
+
+    <main id="main">
+      <section aria-labelledby="what">
+        <h2 id="what">What it does</h2>
+        <p>
+          Herald lets a GitHub Actions workflow release with the
+          <code>famiglio-herald</code> GitHub App, without a copy of the private
+          key of the app. The workflow proves who it is with its GitHub OIDC
+          token. Herald checks it, and answers with an installation token for
+          that repository only.
+        </p>
+        <ol class="steps">
+          <li>
+            <h3>The workflow asks</h3>
+            <p>
+              A job in the <code>release</code> environment gets its OIDC token
+              from GitHub, with the address of Herald as the audience.
+            </p>
+          </li>
+          <li>
+            <h3>Herald reads the sigils</h3>
+            <p>
+              It checks the signature, the account, the event, the environment
+              and the branch of the run.
+            </p>
+          </li>
+          <li>
+            <h3>A token appears</h3>
+            <p>
+              Vercel KMS signs for the app, and GitHub creates a token that can
+              write the contents and the pull requests of one repository.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="use">
+        <h2 id="use">Use it in a workflow</h2>
+        <p>
+          The
+          <a
+            href="https://github.com/famiglio/cantrips/tree/main/actions/create-herald-token"
+            ><code>create-herald-token</code></a
+          >
+          action of cantrips does the exchange. The job needs
+          <code>id-token: write</code> and the <code>release</code> environment.
+          Pin the actions to a commit, as below.
+        </p>
+        <pre
+          tabindex="0"
+          aria-label="Example job that gets a token from Herald"
+        ><code>jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Get a token from Herald
+        id: herald
+        uses: famiglio/cantrips/actions/create-herald-token@f107a284e7189b16a33252d94cf301b27396639d # v0.6.1
+        with:
+          url: https://herald-virid.vercel.app
+
+      # The steps that use ${{ steps.herald.outputs.token }}.
+
+      - name: Revoke the token
+        if: always() &amp;&amp; steps.herald.outputs.token != ''
+        env:
+          GH_TOKEN: ${{ steps.herald.outputs.token }}
+        run: gh api --method DELETE /installation/token</code></pre>
+      </section>
+
+      <section aria-labelledby="rules">
+        <h2 id="rules">Who gets a token</h2>
+        <p>Herald gives a token only to a run that passes every check:</p>
+        <ul class="checks">
+          <li>
+            Its OIDC token is signed by GitHub, is still valid, and names Herald
+            as its audience.
+          </li>
+          <li>Its account is on the list of Herald.</li>
+          <li>
+            It started from a <code>push</code>, a <code>schedule</code> or a
+            <code>workflow_dispatch</code>, and not from a pull request.
+          </li>
+          <li>It runs in the <code>release</code> environment.</li>
+          <li>It runs on the default branch of its repository.</li>
+          <li>The famiglio-herald app is installed on its repository.</li>
+        </ul>
+        <p>
+          Herald answers a refusal with an error that names the reason, such as
+          <code>environment</code> or <code>branch</code>, and a trace ID. It
+          also limits how many tokens each repository can get in one minute.
+        </p>
+      </section>
+
+      <section aria-labelledby="safe">
+        <h2 id="safe">How the key stays safe</h2>
+        <dl class="facts">
+          <div>
+            <dt>The key</dt>
+            <dd>
+              It lives in Vercel KMS. Herald asks KMS to sign, and never reads
+              the key.
+            </dd>
+          </div>
+          <div>
+            <dt>The token</dt>
+            <dd>
+              It lives one hour, opens one repository, and can write only its
+              contents and pull requests.
+            </dd>
+          </div>
+          <div>
+            <dt>The service</dt>
+            <dd>
+              It keeps no state and no database. Its logs keep the repository,
+              the run and the result, and never a token.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="join">
+        <h2 id="join">Use Herald for your account</h2>
+        <p>
+          Herald serves the Famiglio repositories, and other accounts that we
+          allow.
+          <a href="https://github.com/famiglio/herald/issues/new"
+            >Open an issue</a
+          >
+          to ask, with the name of your account. To report a security problem,
+          read the
+          <a href="https://github.com/famiglio/herald/security/policy"
+            >security policy</a
+          >.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Herald is open source, under the MIT license.
+        <a href="https://github.com/famiglio/herald">Read the code on GitHub</a
+        >.
+      </p>
+    </footer>
+  </body>
+</html>
