@@ -12,17 +12,18 @@ Thank you for your help with Herald.
 
 ## Scripts
 
-| Script                | What it does                           | Changes files |
-| --------------------- | -------------------------------------- | ------------- |
-| `pnpm lint`           | Checks the code with ESLint            | No            |
-| `pnpm lint:fix`       | Fixes what ESLint can fix              | Yes           |
-| `pnpm fmt`            | Checks the format with Prettier        | No            |
-| `pnpm fmt:fix`        | Formats the files with Prettier        | Yes           |
-| `pnpm lint+fmt:check` | Runs `lint`, then `fmt`                | No            |
-| `pnpm lint+fmt:fix`   | Runs `lint:fix`, then `fmt:fix`        | Yes           |
-| `pnpm lint:types`     | Checks the types with TypeScript       | No            |
-| `pnpm test`           | Runs the tests                         | No            |
-| `pnpm test:coverage`  | Runs the tests, and shows the coverage | No            |
+| Script                | What it does                                             | Changes files |
+| --------------------- | -------------------------------------------------------- | ------------- |
+| `pnpm lint`           | Checks the code with ESLint                              | No            |
+| `pnpm lint:fix`       | Fixes what ESLint can fix                                | Yes           |
+| `pnpm fmt`            | Checks the format with Prettier                          | No            |
+| `pnpm fmt:fix`        | Formats the files with Prettier                          | Yes           |
+| `pnpm lint+fmt:check` | Runs `lint`, then `fmt`                                  | No            |
+| `pnpm lint+fmt:fix`   | Runs `lint:fix`, then `fmt:fix`                          | Yes           |
+| `pnpm lint:types`     | Checks the types with TypeScript                         | No            |
+| `pnpm test`           | Runs the tests                                           | No            |
+| `pnpm test:coverage`  | Runs the tests, and shows the coverage                   | No            |
+| `pnpm lint:commit`    | Checks the commit messages of the branch with Commitlint | No            |
 
 ## Make a change
 

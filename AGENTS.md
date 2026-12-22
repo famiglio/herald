@@ -19,6 +19,7 @@ The plan is in the GitHub issues of `famiglio/herald`.
 - Fix the lint and the format: `pnpm lint+fmt:fix`
 - Check the types: `pnpm lint:types`
 - Run the tests: `pnpm test`
+- Check the commit messages of the branch: `pnpm lint:commit`
 
 ## Standards
 
