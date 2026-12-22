@@ -166,3 +166,6 @@ vite.config.ts.timestamp-*
 # Claude Code: personal files
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Vercel CLI
+.vercel

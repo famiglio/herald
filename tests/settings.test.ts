@@ -10,6 +10,8 @@ import { readSettings, SettingsError } from '../src/settings.ts';
 const VALID_ENV = {
   HERALD_AUDIENCE: 'https://herald.example.com',
   HERALD_ALLOWED_OWNER_IDS: '111, 222',
+  HERALD_KMS_ISSUER_ID: '71489803-918f-458e-8879-63092bc12c22',
+  HERALD_APP_CLIENT_ID: 'Iv23liExample',
 };
 
 /**
@@ -35,6 +37,8 @@ describe('readSettings', () => {
       audience: 'https://herald.example.com',
       allowedOwnerIds: new Set(['111', '222']),
       rateLimitPerMinute: 10,
+      kmsIssuerId: '71489803-918f-458e-8879-63092bc12c22',
+      appClientId: 'Iv23liExample',
     });
   });
 
@@ -49,6 +53,8 @@ describe('readSettings', () => {
     const message = settingsProblem({});
     expect(message).toContain('HERALD_AUDIENCE is missing');
     expect(message).toContain('HERALD_ALLOWED_OWNER_IDS is missing');
+    expect(message).toContain('HERALD_KMS_ISSUER_ID is missing');
+    expect(message).toContain('HERALD_APP_CLIENT_ID is missing');
   });
 
   it.each([
@@ -104,4 +110,24 @@ describe('readSettings', () => {
       settingsProblem({ ...VALID_ENV, HERALD_AUDIENCE: value }),
     ).not.toContain(value);
   });
+
+  it.each(['iss_example', '71489803-918F-458E-8879-63092BC12C22', '71489803'])(
+    'refuses the KMS issuer ID %s',
+    (id) => {
+      expect(
+        settingsProblem({ ...VALID_ENV, HERALD_KMS_ISSUER_ID: id }),
+      ).toContain('HERALD_KMS_ISSUER_ID must be the ID of the KMS issuer');
+    },
+  );
+
+  it.each(['123456', 'famiglio-herald', 'Iv1', 'Iv23li example'])(
+    'refuses the client ID %s',
+    (id) => {
+      expect(
+        settingsProblem({ ...VALID_ENV, HERALD_APP_CLIENT_ID: id }),
+      ).toContain(
+        'HERALD_APP_CLIENT_ID must be the client ID of the GitHub App',
+      );
+    },
+  );
 });

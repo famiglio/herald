@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose';
 
+import { SigningError } from '../src/app-jwt.ts';
 import { createTokenHandler, type HandlerOptions } from '../src/handler.ts';
 import { GITHUB_OIDC_ISSUER } from '../src/identity.ts';
 import { createLogger } from '../src/logger.ts';
@@ -373,6 +374,30 @@ describe('POST /token', () => {
       repository_id: '222',
     });
     expect(JSON.stringify(line?.['err'])).toContain('network down');
+  });
+
+  it('answers 502 when KMS does not sign, and logs the error with its cause', async () => {
+    const { handle, logs } = setup({
+      token: {
+        signAppJwt: async () => {
+          throw new SigningError('Vercel KMS did not sign the app JWT.', {
+            cause: new Error('kms forbidden'),
+          });
+        },
+      },
+    });
+    const response = await handle(tokenRequest(await oidcToken()));
+
+    expect(response.status).toBe(502);
+    expect(await response.json()).toMatchObject({ reason: 'signing' });
+    const [line] = logs();
+    expect(line).toMatchObject({
+      level: 'error',
+      result: 'failed',
+      reason: 'signing',
+      repository_id: '222',
+    });
+    expect(JSON.stringify(line?.['err'])).toContain('kms forbidden');
   });
 
   it('answers 500 without inside details when something else fails', async () => {

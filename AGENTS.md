@@ -9,8 +9,9 @@ the app never leaves the service.
 
 It is for the Famiglio repositories, and for other accounts that we allow.
 
-The service is in progress: `src/handler.ts` answers `POST /token`, and it is
-not deployed yet. `.env.example` lists its settings.
+The service is in progress: `api/token.ts` is the Vercel Function that answers
+`POST /token`, and it is not deployed yet. `.env.example` lists its settings,
+and `docs/deploy.md` has the steps of the deploy.
 The plan is in the GitHub issues of `famiglio/herald`.
 
 ## Commands

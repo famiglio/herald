@@ -48,6 +48,7 @@
     "validate:configs": "pnpm run --no-bail \"/^validate:config:/\""
   },
   "dependencies": {
+    "@vercel/kms": "^1.0.6",
     "jose": "^6.3.1",
     "pino": "^10.4.0"
   },
