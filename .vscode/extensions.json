@@ -1,0 +1,76 @@
+{
+  "recommendations": [
+    // Uncomment the optional extensions that your project needs.
+
+    // Repository & Monorepo
+    // "vercel.turbo",
+
+    // Formatting and Linting (required)
+    "dbaeumer.vscode-eslint",
+    "editorconfig.editorconfig",
+    "esbenp.prettier-vscode",
+    "streetsidesoftware.code-spell-checker",
+    "streetsidesoftware.code-spell-checker-cspell-bundled-dictionaries",
+
+    // Testing
+    "vitest.explorer",
+
+    // TypeScript & Diagnostics
+    "typescriptteam.native-preview",
+    "yoavbls.pretty-ts-errors",
+    "usernamehw.errorlens",
+
+    // Git & GitHub
+    "eamodio.gitlens",
+    "github.vscode-github-actions",
+    "github.vscode-pull-request-github",
+
+    // Conventional Commits
+    "vivaxy.vscode-conventional-commits",
+    "joshbolduc.commitlint",
+
+    // Code Review
+    // "coderabbit.coderabbit-vscode",
+
+    // AI Assistants
+    // "Anthropic.claude-code",
+    // "google.google-antigravity",
+
+    // Security
+    // "AikidoSecurity.aikido",
+
+    // Markdown & Diagrams
+    "bierner.markdown-mermaid",
+
+    // Config & Script Formats
+    "tamasfe.even-better-toml",
+    "timonwong.shellcheck",
+    "jimeh.executable-on-save",
+    "rpinski.shebang-snippets",
+    "mrmlnc.vscode-json5",
+    "redhat.vscode-yaml",
+
+    // Python (uncomment when the project uses Python)
+    // "charliermarsh.ruff",
+    // "ms-python.python",
+    // "ms-python.vscode-pylance",
+    // "ms-python.debugpy",
+    // "ms-python.vscode-python-envs",
+
+    // Rust (uncomment when the project uses Rust)
+    // "rust-lang.rust-analyzer",
+
+    // Go (uncomment when the project uses Go)
+    // "golang.go",
+  ],
+  "unwantedRecommendations": [
+    // Code is linted by ESLint
+    "biomejs.biome",
+
+    // Markdown is linted by ESLint and formatted by Prettier
+    "DavidAnson.vscode-markdownlint",
+
+    // Shell scripts are linted by ESLint + ShellCheck and formatted by Prettier (prettier-plugin-sh)
+    "foxundermoon.shell-format",
+  ],
+}

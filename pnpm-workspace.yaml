@@ -9,4 +9,5 @@ minimumReleaseAge: 1440
 
 # Packages that may run install scripts, each with the reason. Add one only
 # after a person approves it.
-allowBuilds: {}
+allowBuilds:
+  lefthook: false # The prepare script installs the hooks.

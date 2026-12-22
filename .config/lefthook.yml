@@ -1,0 +1,52 @@
+# Lefthook configuration
+# Documentation: https://lefthook.dev/configuration/
+#
+# Skip every hook for one command: LEFTHOOK=0 git commit ...
+# Skip one job: LEFTHOOK_EXCLUDE=lint:spelling git commit ...
+
+assert_lefthook_installed: true
+
+# Fix and check the staged files before each commit. The jobs run in order so
+# that Prettier formats what ESLint fixed, and spelling is checked last.
+pre-commit:
+  piped: true
+  jobs:
+    - name: 'lint:fix'
+      run: 'pnpm exec eslint --no-warn-ignored --fix {staged_files}'
+      stage_fixed: true
+    - name: 'fmt:fix'
+      run: 'pnpm exec prettier --ignore-unknown --write {staged_files}'
+      # Prettier refuses a symlink given by name.
+      file_types: ['not symlink']
+      stage_fixed: true
+    - name: 'lint:spelling'
+      run: 'pnpm exec cspell --no-progress --no-summary --no-must-find-files --validate-directives --show-suggestions {staged_files}'
+      fail_text: 'Fix the misspelling, or add the word to .config/cspell/project-words.txt.'
+
+# Check the commit message against the Conventional Commits rules.
+commit-msg:
+  piped: true
+  jobs:
+    - name: 'lint:commit'
+      run: 'pnpm exec commitlint --edit {1} --verbose'
+      fail_text: 'Use Conventional Commits (or run pnpm commit), for example "feat: add a rule".'
+
+# The full lint runs in CI on every pull request and push to main,
+# not in a pre-push hook.
+
+# Reinstall dependencies when a pull or merge changes the lock file.
+post-merge:
+  jobs:
+    - name: 'install'
+      files: 'git diff --name-only HEAD@{1} HEAD'
+      glob: 'pnpm-lock.yaml'
+      run: 'pnpm install'
+
+# Reinstall dependencies when switching to a branch with a different lock file.
+# {1} and {2} are the previous and new HEAD; {3} is 1 for a branch checkout.
+post-checkout:
+  jobs:
+    - name: 'install'
+      run: >-
+        [ "{3}" != 1 ] || git diff --quiet {1} {2} -- pnpm-lock.yaml ||
+        pnpm install
