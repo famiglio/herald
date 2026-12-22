@@ -1,6 +1,6 @@
 # 0001: Give tokens through a service
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
 - **Issue:** [#2](https://github.com/famiglio/herald/issues/2)
 
@@ -35,17 +35,25 @@ is only in the service.
 - The service keeps no state. It opens pull requests and creates tags, and
   never approves or merges anything.
 
-The Famiglio repositories use the same service. The host of the service is
-not chosen yet.
+The Famiglio repositories use the same service.
+
+The service runs as a Vercel Function. The private key is imported once into
+Vercel KMS, by a person, and the function asks KMS to sign the JWT of the app
+with it. The key is not an environment variable, and the code never holds it.
+An issuer policy lets only the production deployment of this project sign.
 
 ## Consequences
 
 - The key leaves the four `release` environments, and is in one place only.
 - Other accounts can use Herald without the key.
-- We have a service to run and to watch.
+- We have a service to run and to watch, and we depend on Vercel and its
+  KMS.
+- Everyone who can deploy to the Vercel project can make the function sign
+  tokens as the app. Access to deploy is access to every account, so the
+  Vercel team stays small and `main` is protected.
 - When it is down, the releases of every account stop.
-- If someone steals the key from the service, every account that installed
-  the app is exposed.
+- If someone steals the key, or can sign with it, every account that
+  installed the app is exposed.
 - We are responsible for access to the code of other people, so the service
   needs a review by a person, and tests for each check.
 
