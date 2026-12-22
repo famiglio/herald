@@ -42,3 +42,6 @@ jobs:
 
       - name: Types
         run: pnpm lint:types
+
+      - name: Spelling
+        run: pnpm lint:spelling

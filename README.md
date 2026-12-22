@@ -22,7 +22,8 @@ plan is in the [issues](https://github.com/famiglio/herald/issues).
 1. Install Node.js, in the version of `.nvmrc`, and pnpm, in the version of
    `packageManager` in `package.json`.
 2. Run `pnpm install`.
-3. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. They end
+3. Run `pnpm lint+fmt:check`, `pnpm lint:spelling`, `pnpm lint:types` and
+   `pnpm test`. They end
    without errors.
 
 [Contributing](CONTRIBUTING.md) lists every script.
