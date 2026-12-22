@@ -2,7 +2,22 @@
   "name": "herald",
   "version": "0.0.0",
   "private": true,
-  "description": "Gives a GitHub Actions workflow a short-lived token of the famiglio-herald GitHub App, for its own repository only.",
+  "description": "📯 The familiar who carries your release tokens. Your workflow whispers its OIDC name, Herald reads the sigils (account, branch, event, environment) and conjures a one-hour token for that one repository. The private key of the app stays sealed in the service, never shared.",
+  "keywords": [
+    "changesets",
+    "ci-cd",
+    "famiglio",
+    "github-actions",
+    "github-app",
+    "nodejs",
+    "oidc",
+    "release-automation",
+    "security",
+    "short-lived-credentials",
+    "token-exchange",
+    "typescript",
+    "vercel"
+  ],
   "license": "MIT",
   "type": "module",
   "scripts": {
