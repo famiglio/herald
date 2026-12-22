@@ -1,39 +1,10 @@
-// TypeScript configuration for every TypeScript file of this project.
-// Documentation: https://www.typescriptlang.org/tsconfig
 {
   "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": [
+    "@famiglio/typescript-config/check/node-app.json",
+    "@famiglio/typescript-config/test/vitest.json",
+  ],
   "compilerOptions": {
-    // Language and modules
-    "target": "ES2024",
-    "lib": ["ES2024"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "moduleDetection": "force",
-    "esModuleInterop": true,
-    "resolveJsonModule": true,
-    "types": ["node"],
-
-    // Strictness
-    "strict": true,
-    "exactOptionalPropertyTypes": true,
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitOverride": true,
-    "noImplicitReturns": true,
-    "noPropertyAccessFromIndexSignature": true,
-    "noUncheckedIndexedAccess": true,
-
-    // Node.js runs the files directly, by removing the types: allow only the
-    // syntax that it can run, and the `.ts` extension in imports.
     "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
-    "isolatedModules": true,
-    "verbatimModuleSyntax": true,
-
-    // Checks
-    "forceConsistentCasingInFileNames": true,
-    "noEmit": true,
-    "skipLibCheck": true,
   },
-  "include": ["**/*.ts", "**/*.mts", "**/*.cts"],
-  "exclude": ["**/node_modules", "**/dist", "**/coverage"],
 }
