@@ -29,7 +29,7 @@
     "fmt:fix": "pnpm run .cmd:prettier . --write",
     "lint": "pnpm run .cmd:eslint .",
     "lint:fix": "pnpm run .cmd:eslint --fix .",
-    "lint:types": "pnpm run .cmd:tsc --project tsconfig.json",
+    "lint:types": "pnpm run .cmd:tsc --project tsconfig.json && pnpm run .cmd:tsc --project tests",
     "lint+fmt:check": "pnpm run lint && pnpm run fmt",
     "lint+fmt:fix": "pnpm run lint:fix && pnpm run fmt:fix",
     "test": "pnpm run .cmd:vitest run",

@@ -4,7 +4,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { isAllowedEvent } from './index.ts';
+import { isAllowedEvent } from '../src/index.ts';
 
 describe('isAllowedEvent', () => {
   it.each(['push', 'schedule', 'workflow_dispatch'])('accepts %s', (event) => {
