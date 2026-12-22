@@ -83,7 +83,7 @@ function bearerOf(init: RequestInit | undefined): string {
  * Answers a call to create an installation token: a read token for the
  * metadata, and a write token otherwise.
  * @param body - What the token step sent, as JSON.
- * @returns The answer.
+ * @returns A 201 answer with a fake token.
  */
 function tokenAnswer(body: unknown): FakeAnswer {
   const permissions = (body as { permissions?: Record<string, string> })

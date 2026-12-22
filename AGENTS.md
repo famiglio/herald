@@ -9,7 +9,8 @@ the app never leaves the service.
 
 It is for the Famiglio repositories, and for other accounts that we allow.
 
-The service is in progress: the project has its tools, and no endpoint yet.
+The service is in progress: `src/handler.ts` answers `POST /token`, and it is
+not deployed yet. `.env.example` lists its settings.
 The plan is in the GitHub issues of `famiglio/herald`.
 
 ## Commands
