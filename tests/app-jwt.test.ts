@@ -28,7 +28,7 @@ function signed(token: string): SignJWTResult {
 /**
  * Runs a promise, and gives back the error that it throws.
  * @param promise - The promise that must fail.
- * @returns The error.
+ * @returns What the promise threw, such as a SigningError.
  */
 async function errorOf(promise: Promise<unknown>): Promise<unknown> {
   try {
