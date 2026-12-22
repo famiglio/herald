@@ -3,6 +3,8 @@
   "extends": "@famiglio/typescript-config/check/node-app.json",
   "compilerOptions": {
     "allowImportingTsExtensions": true,
+    // Vercel compiles each file to .js: rewrite the .ts imports to match.
+    "rewriteRelativeImportExtensions": true,
   },
   // The preset files, and the Vercel Function in api/.
   "include": ["src/**/*", "scripts/**/*", "*.config.ts", "api/**/*"],
