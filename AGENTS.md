@@ -12,7 +12,8 @@ It is for the Famiglio repositories, and for other accounts that we allow.
 The service runs on Vercel at `https://herald-virid.vercel.app`.
 `api/token.ts` is the Vercel Function that answers `POST /token`, and
 `public/` is the static page at `/`, with no JavaScript. `.env.example` lists
-the settings, and `docs/deploy.md` has the steps of the deploy.
+the settings, `docs/deploy.md` has the steps of the deploy, and
+`docs/use-herald.md` is the guide for people who install the app.
 The plan is in the GitHub issues of `famiglio/herald`.
 
 ## Commands

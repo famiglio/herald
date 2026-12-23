@@ -11,13 +11,18 @@ Herald is for the Famiglio repositories, and for other accounts that we allow.
 It opens version pull requests and creates tags. It never approves or merges
 anything: a person does that.
 
+## Use it
+
+[Use Herald in your repository](docs/use-herald.md) has the steps, the
+permissions and what the service logs.
+
 ## Status
 
-In progress. The project has its tools and tests, and the service does not
-run yet. The
-plan is in the [issues](https://github.com/famiglio/herald/issues).
+The service runs, and the Famiglio repositories use it. Other accounts cannot
+install the app yet. The plan is in the
+[issues](https://github.com/famiglio/herald/issues).
 
-## Set up
+## Work on Herald
 
 1. Install Node.js, in the version of `.nvmrc`, and pnpm, in the version of
    `packageManager` in `package.json`.
