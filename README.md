@@ -11,6 +11,13 @@ Herald is for the Famiglio repositories, and for other accounts that we allow.
 It opens version pull requests and creates tags. It never approves or merges
 anything: a person does that.
 
+## Contents
+
+- [Use it](#use-it)
+- [Status](#status)
+- [Work on Herald](#work-on-herald)
+- [License](#license)
+
 ## Use it
 
 [Use Herald in your repository](docs/use-herald.md) has the steps, the
