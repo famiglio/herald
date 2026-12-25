@@ -14,7 +14,9 @@ Find the message in the output, and do what the table says. Messages of `rites` 
 
 ## Exit codes
 
-| Code | Meaning                                                                          |
-| ---- | -------------------------------------------------------------------------------- |
-| `0`  | Up to date, or updated by `--fix`. A newer major version alone is only a warning |
-| `1`  | The version is outdated or missing, or the check could not run                   |
+| Code | Meaning                                                                                                          |
+| ---- | ---------------------------------------------------------------------------------------------------------------- |
+| `0`  | Up to date, or updated by `--fix`. A newer major version alone is only a warning                                 |
+| `1`  | The version is outdated or missing                                                                               |
+| `2`  | The command line is wrong, such as an unknown option                                                             |
+| `3`  | The command could not check the version, such as without a `package.json` or without an answer from the registry |

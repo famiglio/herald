@@ -202,29 +202,29 @@ importers:
         specifier: ^2.1.2
         version: 2.1.2
       '@famiglio/commitlint-config':
-        specifier: ^6.0.0
-        version: 6.0.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.6))
+        specifier: ^7.0.0
+        version: 7.0.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.6))
       '@famiglio/cspell-config':
-        specifier: ^6.0.0
-        version: 6.0.0(cspell@10.7.0)
+        specifier: ^7.0.0
+        version: 7.0.0(cspell@10.7.0)
       '@famiglio/cz-config':
-        specifier: ^6.0.0
-        version: 6.0.0(czg@1.14.1)
+        specifier: ^7.0.0
+        version: 7.0.0(czg@1.14.1)
       '@famiglio/eslint-plugin':
-        specifier: ^6.0.0
-        version: 6.0.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(prettier@3.10.3)(typescript@7.1.2)
+        specifier: ^7.0.0
+        version: 7.0.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(prettier@3.10.3)(typescript@7.1.2)
       '@famiglio/git-config':
-        specifier: ^6.0.0
-        version: 6.0.0
+        specifier: ^7.0.0
+        version: 7.0.0
       '@famiglio/ide-config':
-        specifier: ^6.0.0
-        version: 6.0.0
+        specifier: ^7.0.0
+        version: 7.0.0
       '@famiglio/prettier-config':
-        specifier: ^6.0.0
-        version: 6.0.0(prettier@3.10.3)
+        specifier: ^7.0.0
+        version: 7.0.0(prettier@3.10.3)
       '@famiglio/typescript-config':
-        specifier: ^6.0.0
-        version: 6.0.0(@typescript/typescript6@6.0.2)
+        specifier: ^7.0.0
+        version: 7.0.0(@typescript/typescript6@6.0.2)
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -775,42 +775,42 @@ packages:
     resolution: {integrity: sha512-uEOA78d6qBJWQQrhLNcHHIpT0fs0PvTHH0aFO3I7RkHERNIgNk23BExv6xELlrEiUqWbgX1JlzOPxZxywTs3wg==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@famiglio/commitlint-config@6.0.0':
-    resolution: {integrity: sha512-96VVyuf45MkrI46kGMrxlBf2vKN+3ry0xggpdMOh768uxse3ycFn7c1XuaWLOkdPMqeuBAiOByT0gpUOnEitdQ==}
+  '@famiglio/commitlint-config@7.0.0':
+    resolution: {integrity: sha512-ntlEqQOEISmzc+i5CGaiUzcX9bRu8TrdObVYuPm1OJjPA0Si8KDichVqd4aN9s9BeYe1I4qm+Ris8Wwh8C7+HA==}
     engines: {node: '>=26'}
     peerDependencies:
       '@commitlint/cli': ^21.0.0
 
-  '@famiglio/cspell-config@6.0.0':
-    resolution: {integrity: sha512-41mP7BzsjL6eiuXD+WjrjbQbgKg6sw+vdL3czIkwHByXlyWbfY4A4kTky5c7kMxSihZnQ3NwzuVXPM3+l/hYOA==}
+  '@famiglio/cspell-config@7.0.0':
+    resolution: {integrity: sha512-UdnAnxHKVq2vO2ymZEfVrW6nTgzXuETa55iBCjZbypAkZKmeIWe7xyscoGDjITH3+Ja1mz/EBIww5RF4Exm+ZQ==}
     engines: {node: '>=26'}
     peerDependencies:
       cspell: ^10.0.0
 
-  '@famiglio/cz-config@6.0.0':
-    resolution: {integrity: sha512-SpuVOEQkuXI1SqsU1qLYNf7kTSE9A296dttdubtSDvrsUVJDnLkAUwXcJ5segfjEMHAbUPr74VtqVjy/t6kRsQ==}
+  '@famiglio/cz-config@7.0.0':
+    resolution: {integrity: sha512-uHBfciaddW/Cn6dzYYzXSwBHYLInF2PP+nPMvih5TBgvzKm+oqRPTqmcrd4Bc/uPtKQwfCRxOZuCoyA5o1hyZg==}
     engines: {node: '>=26'}
     peerDependencies:
       czg: ^1.3.9
 
-  '@famiglio/eslint-plugin@6.0.0':
-    resolution: {integrity: sha512-TOyJ/Zz6/5i6JhjkDKSYc1TU5Rt6hRGajMFuilSGoag/ub7KKy+mRu1/v/Eq2zvjXXF7Bo4vdnxL/IAszcZ5Gw==}
+  '@famiglio/eslint-plugin@7.0.0':
+    resolution: {integrity: sha512-u5JbNDUOLjfRAbP40BOAxoVxK1NimnFBAW/rYvK1Zc9Xf04/9PM6OmWuuu0dm8/2Mm8o5BIpY8wcexBZTYsilg==}
     engines: {node: '>=26'}
     peerDependencies:
       eslint: ^10.4.0
       prettier: ^3.7.0
       typescript: '>=4.8.4 <6.1.0'
 
-  '@famiglio/git-config@6.0.0':
-    resolution: {integrity: sha512-fR0xuwT4nBRjZHsxVkzHNufI8pRJ+7ZFj8hftti4Tou8FHi6KzXAWZM4cGcISTrkVs6Onz/Ygu5LbBArCVrFpg==}
+  '@famiglio/git-config@7.0.0':
+    resolution: {integrity: sha512-+/rd65G0FHyzovZchXh7nLA482Df6QpAzxQjluua/US9xJ/EMnv/kg5iqS0Srn43agGbcx4SwYm8LKQt4TevRA==}
     engines: {node: '>=26'}
 
-  '@famiglio/ide-config@6.0.0':
-    resolution: {integrity: sha512-gBo0TFC8yeYakqIiowfXlWhBifjMN6pq4pKVKgq1/Nz+v7zzRRJBCSO90MdN378JDTR9qymp1oFi3ndHDDOKqg==}
+  '@famiglio/ide-config@7.0.0':
+    resolution: {integrity: sha512-Z8eGrEAyHA62I7dRn4iBiHNkaMisepLV8AotLsy5DumT90XvxVPigXZReNWaDsGhS5Pwu1tAFgyjiM843dcCKg==}
     engines: {node: '>=26'}
 
-  '@famiglio/prettier-config@6.0.0':
-    resolution: {integrity: sha512-YLtQyriO/EK56Q6Hzmere5hBz3P0K7bmVKC3DRTBRdfoUMNqeTVd82oCtYJAd5ntrG5+hb85w6rtgTAz4bjR3Q==}
+  '@famiglio/prettier-config@7.0.0':
+    resolution: {integrity: sha512-DIZvcBSsRR4Ho6OJRTZub7mL72NnjGAc5bGIgoo0n4Y0/AqYC8QpARObQ1c+R7uSEr5nXsd2UfeaJ27zUqulWg==}
     engines: {node: '>=26'}
     peerDependencies:
       prettier: ^3.7.0
@@ -834,12 +834,12 @@ packages:
       prettier-plugin-tailwindcss:
         optional: true
 
-  '@famiglio/shared-spells@6.0.0':
-    resolution: {integrity: sha512-NKQmq+bm6j7dcw4TJzWYkFkRzUXyWxc3MZF33iZ01wmuEM4wv+BMVGkuhQbn7jEmGO6GAyXWc8X7D+45J77jkw==}
+  '@famiglio/shared-spells@7.0.0':
+    resolution: {integrity: sha512-IUkFFpUwmscv5OqZCSosu04hPXvfNbxI5qCMrytPJG6hiwqekeGQScFK7ky6XxHmDbr6afi0FgdJa96zY2Ytzg==}
     engines: {node: '>=26'}
 
-  '@famiglio/typescript-config@6.0.0':
-    resolution: {integrity: sha512-xb7TzIAQAZxtvCZ1NaLMzSYZ4mdK722XPnYDUJWWJtgkO0gqR8qMCj78i4VcbMwLIGb4gGl7qTLlmCMvP05EYw==}
+  '@famiglio/typescript-config@7.0.0':
+    resolution: {integrity: sha512-JV/ByVGuBmjGbWR/eRA+mwHraDP4objwzofBagoRT7koE5akWlm8I7+82ucRX0U4WuvJC7NjcODR1lDfsS5RqQ==}
     engines: {node: '>=26'}
     peerDependencies:
       typescript: '>=5.8.0'
@@ -3758,29 +3758,29 @@ snapshots:
       '@eslint/plugin-kit': 0.7.3
       mvdan-sh: 0.10.1
 
-  '@famiglio/commitlint-config@6.0.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.6))':
+  '@famiglio/commitlint-config@7.0.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.6))':
     dependencies:
       '@commitlint/cli': 21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.6)
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/types': 21.3.0
-      '@famiglio/shared-spells': 6.0.0
+      '@famiglio/shared-spells': 7.0.0
 
-  '@famiglio/cspell-config@6.0.0(cspell@10.7.0)':
+  '@famiglio/cspell-config@7.0.0(cspell@10.7.0)':
     dependencies:
       '@cspell/cspell-types': 10.7.0
       '@cspell/dict-de-de': 4.1.5
       '@cspell/dict-es-es': 3.0.10
       '@cspell/dict-fr-fr': 2.3.3
       '@cspell/dict-it-it': 3.1.8
-      '@famiglio/shared-spells': 6.0.0
+      '@famiglio/shared-spells': 7.0.0
       cspell: 10.7.0
 
-  '@famiglio/cz-config@6.0.0(czg@1.14.1)':
+  '@famiglio/cz-config@7.0.0(czg@1.14.1)':
     dependencies:
-      '@famiglio/shared-spells': 6.0.0
+      '@famiglio/shared-spells': 7.0.0
       czg: 1.14.1
 
-  '@famiglio/eslint-plugin@6.0.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(prettier@3.10.3)(typescript@7.1.2)':
+  '@famiglio/eslint-plugin@7.0.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(prettier@3.10.3)(typescript@7.1.2)':
     dependencies:
       '@eslint-react/eslint-plugin': 5.30.9(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2)
       '@eslint/css': 2.0.1
@@ -3788,7 +3788,7 @@ snapshots:
       '@eslint/json': 2.1.2
       '@eslint/markdown': 9.1.0
       '@eslint/shell': 0.2.0
-      '@famiglio/shared-spells': 6.0.0
+      '@famiglio/shared-spells': 7.0.0
       '@next/eslint-plugin-next': 16.5.3(eslint@10.17.0(jiti@2.7.0))
       eslint: 10.17.0(jiti@2.7.0)
       eslint-config-prettier: 10.2.0(eslint@10.17.0(jiti@2.7.0))
@@ -3807,13 +3807,13 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@famiglio/git-config@6.0.0': {}
+  '@famiglio/git-config@7.0.0': {}
 
-  '@famiglio/ide-config@6.0.0': {}
+  '@famiglio/ide-config@7.0.0': {}
 
-  '@famiglio/prettier-config@6.0.0(prettier@3.10.3)':
+  '@famiglio/prettier-config@7.0.0(prettier@3.10.3)':
     dependencies:
-      '@famiglio/shared-spells': 6.0.0
+      '@famiglio/shared-spells': 7.0.0
       '@prettier/plugin-xml': 3.4.2(prettier@3.10.3)
       prettier: 3.10.3
       prettier-plugin-ini: 1.3.0
@@ -3822,9 +3822,9 @@ snapshots:
       prettier-plugin-sh: 0.20.2(prettier@3.10.3)
       prettier-plugin-toml: 4.1.0(prettier@3.10.3)
 
-  '@famiglio/shared-spells@6.0.0': {}
+  '@famiglio/shared-spells@7.0.0': {}
 
-  '@famiglio/typescript-config@6.0.0(@typescript/typescript6@6.0.2)':
+  '@famiglio/typescript-config@7.0.0(@typescript/typescript6@6.0.2)':
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 

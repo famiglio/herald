@@ -1,6 +1,6 @@
 ---
-name: spellbook-typescript-config
-description: Sets up tsconfig.json, tsconfig.build.json, and tests/tsconfig.json using @famiglio/typescript-config presets and fixes strict TypeScript errors across Node.js, React, Next.js, Astro, SvelteKit, Express, and Cloudflare Workers. Use when creating or editing tsconfig*.json, choosing presets, configuring test type checks, or resolving strict TS errors.
+name: spellbook-configure-typescript
+description: Sets up tsconfig.json, tsconfig.build.json, and tests/tsconfig.json using @famiglio/typescript-config presets and fixes strict TypeScript errors across Node.js, React, Next.js, Astro, SvelteKit, Express, and Cloudflare Workers. Use when the user creates or edits tsconfig*.json, chooses a preset, sets up type checks for the tests, or fixes strict TypeScript errors.
 license: MIT
 compatibility: Needs Node.js, pnpm, and TypeScript 5.8 or later.
 metadata:
@@ -32,33 +32,13 @@ metadata:
    - **Build presets (`build/`):** `node-library`, `node-library-bundled`, `node-app`, `node-native`, `express`, `react-library`.
    - **Test presets (`test/`):** `vitest`, `vitest-globals`, `jest`, `node-test`, `playwright`.
 
-4. Write `tsconfig.json`, `tsconfig.build.json` (when `tsc` compiles output), and `tests/tsconfig.json`. Never use a `test/` preset alone: extend the project's `check/` preset first, then the `test/` preset. Paths in `include`/`exclude` resolve from the project `tsconfig.json` directory:
+4. Copy `tsconfig.json`, `tsconfig.build.json` (only when `tsc` compiles output), and `tests/tsconfig.json` (only when the project has tests) from the package. If a file already exists, compare the two with `diff` and merge by hand. The files use the `node-library` and `vitest` presets: change `extends` to the presets that you chose. Never use a `test/` preset alone: extend the project's `check/` preset first, then the `test/` preset. Paths in `include`/`exclude` resolve from the project `tsconfig.json` directory.
 
-   ```json
-   // tsconfig.json
-   {
-     "$schema": "https://json.schemastore.org/tsconfig",
-     "extends": "@famiglio/typescript-config/check/node-library.json"
-   }
-   ```
-
-   ```json
-   // tsconfig.build.json
-   {
-     "$schema": "https://json.schemastore.org/tsconfig",
-     "extends": "@famiglio/typescript-config/build/node-library.json"
-   }
-   ```
-
-   ```json
-   // tests/tsconfig.json
-   {
-     "$schema": "https://json.schemastore.org/tsconfig",
-     "extends": [
-       "@famiglio/typescript-config/check/node-library.json",
-       "@famiglio/typescript-config/test/vitest.json"
-     ]
-   }
+   ```sh
+   mkdir -p tests
+   cp -n node_modules/@famiglio/typescript-config/assets/tsconfig.json tsconfig.json
+   cp -n node_modules/@famiglio/typescript-config/assets/tsconfig.build.json tsconfig.build.json
+   cp -n node_modules/@famiglio/typescript-config/assets/tests/tsconfig.json tests/tsconfig.json
    ```
 
 5. Add `build` (if compiling) and `lint:types` scripts to `package.json` and run them:

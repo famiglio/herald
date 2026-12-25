@@ -1,6 +1,6 @@
 ---
-name: spellbook-prettier-config
-description: Sets up, extends, and troubleshoots Prettier with @famiglio/prettier-config, including plugin resolution, framework configs, and .prettierignore generation. Use when the user creates or changes prettier.config.*, adds a Prettier plugin, updates .prettierignore, or fixes formatting mismatches in a project using spellbook configs.
+name: spellbook-configure-prettier
+description: Sets up, extends, and troubleshoots Prettier with @famiglio/prettier-config, including plugin resolution, framework configs, and .prettierignore generation. Use when the user creates or changes prettier.config.*, adds a Prettier plugin, updates .prettierignore, or fixes formatting mismatches in a project that uses the @famiglio configs.
 license: MIT
 compatibility: Needs Node.js and pnpm.
 metadata:
@@ -27,27 +27,10 @@ metadata:
 
 3. Do not add `publicHoistPattern` for the plugins: the configurations list them by absolute path, so Prettier finds them with every package manager. If an old setup added it only for these plugins, it can go.
 
-4. Write `prettier.config.mjs` in the project root. When combining framework configs (`astro`, `svelte`, `tailwind`, `sql`, `nginx`, `multiline-arrays`), use `mergeConfigs` rather than spreading `plugins` arrays, and keep `prettier-plugin-tailwindcss` last:
+4. Copy `prettier.config.mjs` from the package to the project root. If the file already exists, compare the two with `diff` and merge by hand. When combining framework configs (`astro`, `svelte`, `tailwind`, `sql`, `nginx`, `multiline-arrays`), use `mergeConfigs` rather than spreading `plugins` arrays, and keep `prettier-plugin-tailwindcss` last: the file has comments that show where the plugins and the overrides go.
 
-   ```js
-   /**
-    * @file Prettier configuration for this project.
-    * @see {@link https://prettier.io/docs/configuration | Prettier config documentation}
-    */
-
-   import spellbook, {
-     mergeConfigs,
-     // overrides,
-     // plugins,
-   } from '@famiglio/prettier-config';
-
-   /**
-    * @type {import('prettier').Config}
-    */
-   export default mergeConfigs(spellbook, {
-     // plugins: [plugins.astro],
-     // overrides: [overrides.astro],
-   });
+   ```sh
+   cp -n node_modules/@famiglio/prettier-config/assets/prettier.config.mjs prettier.config.mjs
    ```
 
    Keep `printWidth`, `tabWidth`, and `endOfLine` unless the user asks to change them, because `@famiglio/ide-config` uses the same values. Format Prisma schemas with `prisma format` rather than a Prettier plugin.

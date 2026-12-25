@@ -7,6 +7,18 @@ allowedDeprecatedVersions:
 # found and removed within a few hours.
 minimumReleaseAge: 1440
 
+# Published by the same team, on 24 December. Remove these after 2026-12-26.
+minimumReleaseAgeExclude:
+  - '@famiglio/commitlint-config@7.0.0'
+  - '@famiglio/cspell-config@7.0.0'
+  - '@famiglio/cz-config@7.0.0'
+  - '@famiglio/eslint-plugin@7.0.0'
+  - '@famiglio/git-config@7.0.0'
+  - '@famiglio/ide-config@7.0.0'
+  - '@famiglio/prettier-config@7.0.0'
+  - '@famiglio/shared-spells@7.0.0'
+  - '@famiglio/typescript-config@7.0.0'
+
 # Packages that may run install scripts, each with the reason. Add one only
 # after a person approves it.
 allowBuilds:

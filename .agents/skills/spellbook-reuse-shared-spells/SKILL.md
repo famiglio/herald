@@ -1,6 +1,6 @@
 ---
-name: spellbook-shared-spells
-description: Reuses @famiglio/shared-spells building blocks—ignore glob patterns, import sort groups, Conventional Commit types, and workspace package discovery—in custom configurations or scripts. Use when a project needs shared spellbook ignores, import groups, commit types, or workspace scopes outside the standard config packages.
+name: spellbook-reuse-shared-spells
+description: Builds custom configurations and scripts from the parts of @famiglio/shared-spells, which are the ignore glob patterns, the import sort groups, the Conventional Commit types and the discovery of workspace packages. Use when the user writes a configuration or a script that needs the shared ignores, import groups, commit types or workspace scopes, and none of the @famiglio config packages covers it.
 license: MIT
 compatibility: Needs Node.js and pnpm.
 metadata:
@@ -8,7 +8,7 @@ metadata:
   package: '@famiglio/shared-spells'
 ---
 
-# Use shared-spells
+# Reuse the shared spells
 
 1. Check if one of the higher-level `@famiglio/*` config packages already covers the task (`eslint-plugin`, `prettier-config`, `cspell-config`, `commitlint-config`, or `cz-config`). Prefer those packages unless a custom config or script needs the shared primitives directly.
 

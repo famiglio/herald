@@ -1,6 +1,6 @@
 ---
-name: spellbook-eslint-plugin
-description: Sets up, extends, and troubleshoots ESLint flat configs with @famiglio/eslint-plugin across JavaScript, TypeScript, JSON, Markdown, CSS, shell scripts, and Next.js. Use when the user creates or changes eslint.config.*, adds rule overrides or ignores, or fixes ESLint errors in a project using spellbook configs.
+name: spellbook-configure-eslint
+description: Sets up, extends, and troubleshoots ESLint flat configs with @famiglio/eslint-plugin across JavaScript, TypeScript, JSON, Markdown, CSS, shell scripts, and Next.js. Use when the user creates or changes eslint.config.*, adds rule overrides or ignores, or fixes ESLint errors in a project that uses the @famiglio configs.
 license: MIT
 compatibility: Needs Node.js and pnpm.
 metadata:
@@ -25,28 +25,14 @@ metadata:
    pnpm add -D @famiglio/eslint-plugin eslint prettier typescript@6
    ```
 
-3. Choose one base configuration and write `eslint.config.mjs` in the project root:
+3. Copy `eslint.config.mjs` from the package to the project root. If the file already exists, compare the two with `diff` and merge by hand. The file uses `recommended`: change it if another base configuration fits the project.
    - `famiglio.configs.recommended` for any JavaScript, TypeScript, JSON, `package.json`, Markdown, CSS, or shell project.
    - `famiglio.configs.nextjs` for a Next.js app (`nextjs` already includes `recommended`; never include both).
    - Standalone configs (`javascript`, `json`, `package-json`, `markdown`, `css`, `shell-bash`, `ignores`, `prettier`) are also exposed on `famiglio.configs` and via `@famiglio/eslint-plugin/configs/<name>`.
    - `ignores` automatically loads `.gitignore` from `process.cwd()` when present alongside the shared ignore list, which has only generated and downloaded files: `AGENTS.md`, changesets and `.vscode/settings.json` are linted. If ESLint can start from another folder (a monorepo package or an editor), also add `includeIgnoreFile(path.join(import.meta.dirname, '.gitignore'), { gitignoreResolution: true })` from `eslint/config` to the root `eslint.config.mjs`.
 
-   ```js
-   /**
-    * @file ESLint flat configuration for this project.
-    * @see {@link https://eslint.org/docs/latest/use/configure/ | ESLint documentation}
-    */
-
-   import { defineConfig, globalIgnores } from 'eslint/config';
-   import famiglio from '@famiglio/eslint-plugin';
-
-   /**
-    * @type {import('eslint').Linter.Config[]}
-    */
-   export default defineConfig([
-     globalIgnores(['docs/standards/**/!(*.local).md']),
-     famiglio.configs.recommended,
-   ]);
+   ```sh
+   cp -n node_modules/@famiglio/eslint-plugin/assets/eslint.config.mjs eslint.config.mjs
    ```
 
    Put any project-specific ignores or overrides after `famiglio.configs.recommended`.

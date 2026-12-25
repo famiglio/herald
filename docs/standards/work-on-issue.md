@@ -86,17 +86,18 @@ The colors are not great.
 
 ### `usual-labels`
 
-An issue **must** have the label of this table that fits:
+An issue **must** have the labels of this table that fit:
 
-| Label              | Use it for                                           |
-| ------------------ | ---------------------------------------------------- |
-| `bug`              | Something that does not work                         |
-| `accessibility`    | A barrier for people with disabilities               |
-| `documentation`    | Documentation that is wrong or incomplete            |
-| `enhancement`      | A new feature or an improvement                      |
-| `question`         | An issue that needs more information before the work |
-| `good first issue` | A good start for someone who is new to the project   |
-| `help wanted`      | Work that the maintainers would like to give away    |
+| Label              | Use it for                                                                      |
+| ------------------ | ------------------------------------------------------------------------------- |
+| `bug`              | Something that does not work                                                    |
+| `accessibility`    | A barrier for people with disabilities                                          |
+| `documentation`    | Documentation that is wrong or incomplete                                       |
+| `enhancement`      | A new feature or an improvement                                                 |
+| `question`         | An issue that needs more information before the work                            |
+| `good first issue` | A good start for someone who is new to the project                              |
+| `help wanted`      | Work that the maintainers would like to give away                               |
+| `blocked`          | Work that waits for something [outside our issues](planning.md#outside-blocker) |
 
 **Why:** people find the work that they can do, and the same label means the same thing in every project.
 
@@ -104,22 +105,19 @@ Good: `documentation` and `good first issue`, on a page with a broken link.
 
 Bad: a new label `docs-problem`, next to `documentation`.
 
-### `plan-issue`
+### `plan-with-sub-issues`
 
-Work with more than one step **must** have one issue for each step, and a plan issue with a task list that links them.
+Work with more than one step **must** have one issue for each step, and a plan issue that has them as its sub-issues, in the order of the work. [Planning](planning.md) has the rules for the steps that wait for others, and for work in several repositories.
 
-**Why:** the plan shows at once what is done and what is left.
+**Why:** the plan shows at once what is done and what is left, and GitHub updates it when an issue is closed.
 
 Good:
 
-```md
-# Plan: add a dark theme
-
-- [x] #12
-- [ ] #13
+```sh
+gh issue create --parent 14 --title "Add the theme colors"
 ```
 
-Bad: one issue for the colors, the switch, the settings and the documentation.
+Bad: a list of steps in the text of the plan, with boxes that someone has to tick.
 
 ### `claim-first`
 
@@ -151,17 +149,17 @@ Bad: a pull request for an issue that was assigned to someone else yesterday.
 
 ### `one-at-a-time`
 
-You **must** finish one issue before you start the next: commit, push, and tick its box in the plan.
+You **must** finish one issue before you start the next: commit, push, and open its pull request.
 
 **Why:** work that stays on one computer is lost to everyone else, and half-finished steps are hard to continue.
 
-Good: the commits of #12 are pushed and its box is ticked, and then #13 starts.
+Good: the pull request of #12 is open, and then #13 starts.
 
 Bad: #12, #13 and #14 are all half done, and nothing is pushed.
 
 ### `new-work-new-issue`
 
-Other work that you find along the way **must** go in its own issue, linked from the plan.
+Other work that you find along the way **must** go in its own issue. If the goal of the plan needs it, make it a sub-issue of the plan.
 
 **Why:** the current work stays small, and the discovery is not forgotten.
 

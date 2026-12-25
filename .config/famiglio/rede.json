@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "standards": {
+    "accessibility": {
+      "version": "0.39.0",
+      "sha256": "e9ea1664cf33156ba4d48eca3c5113be164178aada7f10518a8d11605db2280b"
+    },
+    "ai-agents": {
+      "version": "0.39.0",
+      "sha256": "eb3b86ff95f2b9a0983beca70cb1e209f37a14630cfd1e96c15fa7428919699c"
+    },
+    "branch-protection": {
+      "version": "0.39.0",
+      "sha256": "f164fb4a191a665a8bdd91497f37e1bf2fc062f46e8a3341a2ea005b571c84b0"
+    },
+    "code-structure": {
+      "version": "0.39.0",
+      "sha256": "e53fb4a6383ab8e5f8bc3db747a0bc490502038b25ce7c4b3f98942c1640cf2f"
+    },
+    "commit-messages": {
+      "version": "0.39.0",
+      "sha256": "4ace6dff6b7d8d51fbf3140235556b1ab45aa0d91f8e0015f5de3a0ca490410b"
+    },
+    "containers": {
+      "version": "0.39.0",
+      "sha256": "473a8add3a8177cc46f21e43d2a13146b10bcccacef8723c7105301f3bebe9a5"
+    },
+    "dependencies": {
+      "version": "0.39.0",
+      "sha256": "fc4242736fdc4c10cc5307292adfc5f1269ca36d56aec5247d493ae82cb27324"
+    },
+    "development-environment": {
+      "version": "0.39.0",
+      "sha256": "d2df8e5fcc8892cd1512df683df9d989c45a9788e1b413a53dc7f1fa97d78e7b"
+    },
+    "documentation": {
+      "version": "0.39.0",
+      "sha256": "d793e4fb0d419aff7a5e7af642f217881ead5de7d7ee5e02e420a079e86be41b"
+    },
+    "error-handling": {
+      "version": "0.39.0",
+      "sha256": "4645c5cde7f932c0b0bff291645140c31aa68b0db1e9998cd0fb867cb6dffc4b"
+    },
+    "filenames": {
+      "version": "0.39.0",
+      "sha256": "193494a21ffd7fc1166f50f912ba483db1889bc87428018a80423f650818086e"
+    },
+    "git-commits": {
+      "version": "0.39.0",
+      "sha256": "d1f477cdaf4022b6df03da6220024ff6ee2c557dce4040d5c2debf3e65f6f0c5"
+    },
+    "go": {
+      "version": "0.39.0",
+      "sha256": "ae47e578a37a581ca367db9d065adad6b900693a9d65b221d7d6d0b35450850f"
+    },
+    "input-validation": {
+      "version": "0.39.0",
+      "sha256": "22a0735cf5456fcac99c4853e0ddbd89ef8e8d294b8282f4a07b51517601d41f"
+    },
+    "javascript": {
+      "version": "0.39.0",
+      "sha256": "95e82161cbda3c70e4cbd28b88867bf17252f9c37bf4280aa2114af4a956ee1c"
+    },
+    "logging": {
+      "version": "0.39.0",
+      "sha256": "827e491aa8c7bd049ac240550249a768e62aad9876b9dcad8702ae2b383a36f4"
+    },
+    "monorepos": {
+      "version": "0.39.0",
+      "sha256": "04f1d6824cee10b76c55361f4b621ec627e361a47215f493fa3f12ab80837dbe"
+    },
+    "nodejs": {
+      "version": "0.39.0",
+      "sha256": "d240e2a9b6d1e26dbef81d055d639f9f50744f0dcdcf11bfeaa8c3fb7de16ef4"
+    },
+    "packagejson": {
+      "version": "0.39.0",
+      "sha256": "0852d6c317e2d2b29d5085b3d48efb3a517b74862394ec01044756cbdae9ac97"
+    },
+    "planning": {
+      "version": "0.39.0",
+      "sha256": "2a6bede8d30ea29536dca46b1aa219a1facb52944b91f507332b0af5fe58e781"
+    },
+    "pull-requests": {
+      "version": "0.39.0",
+      "sha256": "dc3dfb79070d5ffb827e74025b9ed514c25b8dcb6c8e84ce979c0f6efdd08f79"
+    },
+    "python": {
+      "version": "0.39.0",
+      "sha256": "5f9d1062c2b2f89e59538b324ac9994e6ed2067c7eb0427466dced611482f76b"
+    },
+    "quality-checks": {
+      "version": "0.39.0",
+      "sha256": "5e8482b04bb2db6e0c277501d79a76462d654911149b0f2f27d7e9bde788af2e"
+    },
+    "releases": {
+      "version": "0.39.0",
+      "sha256": "07526055f3be74cc916581fd1392facbdbc2dae272b1e04f5378e6f62782a799"
+    },
+    "repository": {
+      "version": "0.39.0",
+      "sha256": "514b7157b1f214ffbc6113cc9e8fac29196d680356584a0e72db65230703e9e5"
+    },
+    "runtime-configuration": {
+      "version": "0.39.0",
+      "sha256": "1a6535ab12ffe6b686a3a797a25abd3514f225c2f493d32029f83484c6bd7dc1"
+    },
+    "rust": {
+      "version": "0.39.0",
+      "sha256": "a8dd7db56958058e1a245c688fb931c8dca634b948deceadf174860a36b932d8"
+    },
+    "scripts": {
+      "version": "0.39.0",
+      "sha256": "2763bbc4a44a864da26039a2241caedcb955a3b7d3bc2241113e91115fcf1a62"
+    },
+    "secrets": {
+      "version": "0.39.0",
+      "sha256": "94ad573506c06d664d3292ecf023111a47c6df847d8361c4aee8ad8eea29e854"
+    },
+    "skills": {
+      "version": "0.39.0",
+      "sha256": "88b4ee039821698f192dd43fabf6d7227ade22824486c7f76fde6eed8f002d5e"
+    },
+    "testing": {
+      "version": "0.39.0",
+      "sha256": "4741cee2e34a11433979bb2b403eff9f27fef0e4198ad75006760332c0d9c227"
+    },
+    "typescript": {
+      "version": "0.39.0",
+      "sha256": "59f78b28a9f0aaefc1f08004d94efd514e6f065e31fafd21cdfe862ec5d1ae1f"
+    },
+    "vulnerabilities": {
+      "version": "0.39.0",
+      "sha256": "47e9474170a7d76f88afb2a52644f7cf8db83cba919e594602e7f59848649fc6"
+    },
+    "work-on-issue": {
+      "version": "0.39.0",
+      "sha256": "be703a8789c32ac06614279991ce1cef27cc50b673232ec1897b2c5a1d73ba3e"
+    },
+    "workflows": {
+      "version": "0.39.0",
+      "sha256": "90ece3e8f02c467bc23895bdc3a19f5dd95489605d6675b47adbed7e961977ef"
+    }
+  }
+}

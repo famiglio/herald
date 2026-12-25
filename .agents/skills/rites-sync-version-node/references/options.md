@@ -6,6 +6,7 @@
 | `--lts`         | Accepts only LTS releases                      | Almost always                                      |
 | `--fix`         | Writes the new versions                        | When the user asked for the update                 |
 | `--allow-major` | Accepts a newer major version                  | Only after a yes of the user                       |
+| `--json`        | Prints the result as JSON, with a `status`     | In a script. For the user, the text is enough      |
 | `-h`, `--help`  | Shows the help                                 | To see if the installed version has the command    |
 
 ## How it chooses the version
