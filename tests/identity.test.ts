@@ -14,15 +14,15 @@ import {
   SignJWT,
 } from 'jose';
 
+import { checkDefaultBranch } from '../src/identity/check-default-branch.ts';
+import { GITHUB_OIDC_ISSUER } from '../src/identity/github-oidc.ts';
+import { IdentityError } from '../src/identity/identity-error.ts';
+import { type IdentityOptions } from '../src/identity/identity-options.ts';
 import {
-  checkDefaultBranch,
-  GITHUB_OIDC_ISSUER,
-  IdentityError,
-  type IdentityOptions,
   MAX_TOKEN_LENGTH,
   verifyIdentity,
-  type WorkflowIdentity,
-} from '../src/identity.ts';
+} from '../src/identity/verify-identity.ts';
+import { type WorkflowIdentity } from '../src/identity/workflow-identity.ts';
 
 const AUDIENCE = 'https://herald.example.com';
 const OWNER_ID = '111';

@@ -4,14 +4,15 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { IdentityError, type WorkflowIdentity } from '../src/identity.ts';
+import { IdentityError } from '../src/identity/identity-error.ts';
+import { type WorkflowIdentity } from '../src/identity/workflow-identity.ts';
 import {
   createRepositoryToken,
-  GitHubError,
-  NotInstalledError,
   TOKEN_PERMISSIONS,
-  type TokenOptions,
-} from '../src/token.ts';
+} from '../src/token/create-repository-token.ts';
+import { GitHubError } from '../src/token/github-error.ts';
+import { NotInstalledError } from '../src/token/not-installed-error.ts';
+import { type TokenOptions } from '../src/token/token-options.ts';
 
 const API = 'https://api.github.test';
 const APP_JWT = 'app-jwt';

@@ -5,7 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { readSettings, SettingsError } from '../src/settings.ts';
+import { readSettings } from '../src/settings/read-settings.ts';
+import { SettingsError } from '../src/settings/settings-error.ts';
 
 const VALID_ENV = {
   HERALD_AUDIENCE: 'https://herald.example.com',

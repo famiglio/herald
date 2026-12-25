@@ -9,11 +9,14 @@ import { describe, expect, it } from 'vitest';
 
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose';
 
-import { SigningError } from '../src/app-jwt.ts';
-import { createTokenHandler, type HandlerOptions } from '../src/handler.ts';
-import { GITHUB_OIDC_ISSUER } from '../src/identity.ts';
-import { createLogger } from '../src/logger.ts';
-import { createRateLimiter } from '../src/rate-limit.ts';
+import { SigningError } from '../src/app-jwt/signing-error.ts';
+import { createLogger } from '../src/create-logger.ts';
+import {
+  createTokenHandler,
+  type HandlerOptions,
+} from '../src/handler/create-token-handler.ts';
+import { GITHUB_OIDC_ISSUER } from '../src/identity/github-oidc.ts';
+import { createRateLimiter } from '../src/rate-limit/create-rate-limiter.ts';
 
 const AUDIENCE = 'https://herald.example.com';
 const NOW = new Date('2026-12-22T10:00:00Z');

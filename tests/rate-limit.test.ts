@@ -4,7 +4,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { createRateLimiter } from '../src/rate-limit.ts';
+import { createRateLimiter } from '../src/rate-limit/create-rate-limiter.ts';
 
 /**
  * Creates a fake clock that starts at zero.

@@ -5,12 +5,12 @@
 
 import { createRemoteJWKSet } from 'jose';
 
-import { createAppJwtSigner } from '../src/app-jwt.ts';
-import { createTokenHandler } from '../src/handler.ts';
-import { GITHUB_OIDC_ISSUER } from '../src/identity.ts';
-import { createLogger } from '../src/logger.ts';
-import { createRateLimiter } from '../src/rate-limit.ts';
-import { readSettings, type Settings } from '../src/settings.ts';
+import { createAppJwtSigner } from '../src/app-jwt/create-app-jwt-signer.ts';
+import { createLogger } from '../src/create-logger.ts';
+import { createTokenHandler } from '../src/handler/create-token-handler.ts';
+import { GITHUB_OIDC_ISSUER } from '../src/identity/github-oidc.ts';
+import { createRateLimiter } from '../src/rate-limit/create-rate-limiter.ts';
+import { readSettings, type Settings } from '../src/settings/read-settings.ts';
 
 /**
 How long Herald waits for the public keys of GitHub, in milliseconds.
