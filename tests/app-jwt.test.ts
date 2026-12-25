@@ -10,8 +10,8 @@ import type { SignJWTOptions, SignJWTResult } from '@vercel/kms';
 import {
   APP_JWT_TTL_SECONDS,
   createAppJwtSigner,
-  SigningError,
-} from '../src/app-jwt.ts';
+} from '../src/app-jwt/create-app-jwt-signer.ts';
+import { SigningError } from '../src/app-jwt/signing-error.ts';
 
 const ISSUER_ID = '71489803-918f-458e-8879-63092bc12c22';
 const CLIENT_ID = 'Iv23liExample';

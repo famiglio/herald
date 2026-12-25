@@ -5,6 +5,8 @@
 
 import { signJWT, type SignJWTOptions, type SignJWTResult } from '@vercel/kms';
 
+import { SigningError } from './signing-error.ts';
+
 /**
 How long the app JWT lives, in seconds. GitHub refuses more than 600.
 */
@@ -35,21 +37,6 @@ export interface AppJwtOptions {
   How long to wait for the signature, in milliseconds.
   */
   readonly timeoutMs?: number;
-}
-
-/**
-Vercel KMS did not sign the app JWT, or did not answer in time.
-*/
-export class SigningError extends Error {
-  /**
-   * Creates the error.
-   * @param message - What failed, without a token.
-   * @param options - The original error, as `cause`.
-   */
-  constructor(message: string, options?: ErrorOptions) {
-    super(message, options);
-    this.name = 'SigningError';
-  }
 }
 
 /**

@@ -4,15 +4,8 @@
  * best-effort, as ADR 0001 keeps the service without state.
  */
 
-/**
-The length of one window, in milliseconds.
-*/
-const WINDOW_MS = 60_000;
-
-/**
-The most repositories that one instance counts at a time.
-*/
-const MAX_KEYS = 10_000;
+import { removeOldWindows } from './remove-old-windows.ts';
+import { MAX_KEYS, type Window, WINDOW_MS } from './window.ts';
 
 /**
 The answer of the rate limit for one request.
@@ -34,20 +27,6 @@ export interface RateLimiter {
 }
 
 /**
-The count of one key in its window.
-*/
-interface Window {
-  /**
-  When the window started, in milliseconds.
-  */
-  readonly start: number;
-  /**
-  How many requests the window has.
-  */
-  count: number;
-}
-
-/**
  * Creates a rate limit with fixed windows of one minute.
  * @param limit - How many requests one key can make in one minute.
  * @param now - The clock, for the tests. The default is `Date.now`.
@@ -63,6 +42,7 @@ export function createRateLimiter(
     take: (key) => {
       const time = now();
       let window = windows.get(key);
+      // 1. Start a new window when there is none, or when it has ended.
       if (window === undefined || time - window.start >= WINDOW_MS) {
         if (window === undefined && windows.size >= MAX_KEYS) {
           removeOldWindows(windows, time);
@@ -70,6 +50,7 @@ export function createRateLimiter(
         window = { start: time, count: 0 };
         windows.set(key, window);
       }
+      // 2. Count the request, or say when to try again.
       if (window.count >= limit) {
         return {
           allowed: false,
@@ -82,25 +63,4 @@ export function createRateLimiter(
       return { allowed: true };
     },
   };
-}
-
-/**
- * Removes the windows that have ended, or the oldest one when none has, so
- * that the map never grows past its limit.
- * @param windows - The windows of the rate limit.
- * @param time - The time now, in milliseconds.
- */
-function removeOldWindows(windows: Map<string, Window>, time: number): void {
-  for (const [key, window] of windows) {
-    if (time - window.start >= WINDOW_MS) {
-      windows.delete(key);
-    }
-  }
-  if (windows.size < MAX_KEYS) {
-    return;
-  }
-  const oldest = windows.keys().next();
-  if (oldest.done !== true) {
-    windows.delete(oldest.value);
-  }
 }
