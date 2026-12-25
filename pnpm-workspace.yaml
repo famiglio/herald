@@ -16,6 +16,7 @@ minimumReleaseAgeExclude:
   - '@famiglio/git-config@7.0.0'
   - '@famiglio/ide-config@7.0.0'
   - '@famiglio/prettier-config@7.0.0'
+  - '@famiglio/rites@0.10.0'
   - '@famiglio/shared-spells@7.0.0'
   - '@famiglio/typescript-config@7.0.0'
 
