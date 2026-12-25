@@ -30,7 +30,7 @@ ask-claude
 
 ### `verb-and-object`
 
-The name **must** be an imperative verb and its object.
+The name **must** be an imperative verb and its object. When [`project-prefix`](#project-prefix) asks for the name of the project, the verb and its object come after it.
 
 Other forms are valid in the specification, but we do not use them:
 
@@ -50,6 +50,7 @@ Good:
 review-code
 write-tests
 configure-renovate
+rites-validate-skills
 ```
 
 Bad:
@@ -58,11 +59,12 @@ Bad:
 reviewing-code
 code-review
 helper
+rites-skills
 ```
 
 ### `usual-verbs`
 
-The name **must** start with the verb of this table that fits. If none fits, choose a clear verb, and use it for every skill of the same kind.
+The name **must** start with the verb of this table that fits, after the name of the project if [`project-prefix`](#project-prefix) asks for it. If none fits, choose a clear verb, and use it for every skill of the same kind.
 
 | Verb        | Use it to                                       | Example                |
 | ----------- | ----------------------------------------------- | ---------------------- |
@@ -82,6 +84,7 @@ Good:
 ```text
 configure-renovate
 configure-lefthook
+spellbook-configure-eslint
 ```
 
 Bad:
@@ -89,6 +92,7 @@ Bad:
 ```text
 configure-renovate
 setup-lefthook
+spellbook-setup-eslint
 ```
 
 ### `specific-object`
@@ -113,9 +117,9 @@ configure-tool
 
 ### `no-plugin-name`
 
-The name **must not** repeat the name of the plugin.
+The name of a skill in a plugin **must not** repeat the name of the plugin.
 
-**Why:** agents already show the plugin before the name.
+**Why:** agents already show the plugin before the name, so the name only gets longer.
 
 Good:
 
@@ -127,6 +131,24 @@ Bad:
 
 ```text
 /rede:write-rede-commit
+```
+
+### `project-prefix`
+
+The name of a skill that people install outside a plugin, such as with `npx skills add`, **must** start with the name of the project that ships it.
+
+**Why:** outside a plugin, nothing else says where a skill comes from, and two projects can ship skills with the same name in the same folder.
+
+Good, for a skill of `rites`:
+
+```text
+rites-validate-skills
+```
+
+Bad:
+
+```text
+validate-skills
 ```
 
 ### `clear-description`

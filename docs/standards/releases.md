@@ -56,6 +56,93 @@ pnpm exec changeset version
 
 Bad: someone changes the version in `package.json` by hand, and forgets the changelog.
 
+### `changesets-folder`
+
+With Changesets, the changesets **must** be in `.changeset/` at the root of the repository.
+
+**Why:** Changesets and the tools that start a release, such as `rites release`, look for them only there.
+
+Good:
+
+```text
+.changeset/dark-theme.md
+```
+
+Bad:
+
+```text
+docs/changes/dark-theme.md
+```
+
+### `release-workflow-name`
+
+With Changesets, the release workflow **must** be `.github/workflows/release-packages.yml`, on `main`.
+
+**Why:** people and tools find the workflow of any project without asking for its name, and `rites release` needs no options.
+
+Good:
+
+```text
+.github/workflows/release-packages.yml
+```
+
+Bad:
+
+```text
+.github/workflows/release.yml
+```
+
+### `manual-release-start`
+
+With Changesets, the release workflow **must** have the `workflow_dispatch` trigger, with a default for each required input.
+
+**Why:** a person, or a tool such as `rites release --start`, can start a release that cannot wait for the schedule, without knowing the inputs.
+
+Good:
+
+```yaml
+on:
+  schedule:
+    - cron: '0 4 * * 3'
+  workflow_dispatch:
+```
+
+Bad:
+
+```yaml
+on:
+  schedule:
+    - cron: '0 4 * * 3'
+```
+
+### `version-pull-request`
+
+With Changesets, the release workflow **must** write the version and the changelog in a pull request from the `changeset-release/main` branch to `main`, as `changesets/action` does.
+
+**Why:** people and tools find the version pull request from the name of its branch, and only one can be open at a time.
+
+Good:
+
+```text
+changeset-release/main → main
+```
+
+Bad:
+
+```text
+release/1.5.0 → main
+```
+
+### `release-on-merge`
+
+With Changesets, the merge of the version pull request **must** make the release, and a person **must** merge it.
+
+**Why:** the merge is the moment that a person agrees to the version and the changelog, so nothing is released before it, and nothing waits after it.
+
+Good: a person merges the version pull request, and the workflow then tags the version and creates the release.
+
+Bad: the workflow tags the version and creates the release when it opens the version pull request.
+
 ### `changelog-for-users`
 
 The changelog **must** say what changes for the users, and what they have to do. The newest version comes first, with its date.

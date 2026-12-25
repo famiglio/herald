@@ -1,6 +1,6 @@
 ---
-name: spellbook-cspell-config
-description: Sets up CSpell with @famiglio/cspell-config and fixes unknown word errors using English, Spanish, Italian, French, or German configurations, project dictionaries, and cspell:ignore directives. Use when the user creates or changes .config/cspell.yaml or cspell.config.*, adds vocabulary, or fixes spelling errors in a project using spellbook configs.
+name: spellbook-configure-cspell
+description: Sets up CSpell with @famiglio/cspell-config and fixes unknown word errors using English, Spanish, Italian, French, or German configurations, project dictionaries, and cspell:ignore directives. Use when the user creates or changes .config/cspell.yaml or cspell.config.*, adds vocabulary, or fixes spelling errors in a project that uses the @famiglio configs.
 license: MIT
 compatibility: Needs Node.js and pnpm.
 metadata:
@@ -30,26 +30,12 @@ metadata:
    - `@famiglio/cspell-config/configs/recommended-de`, `-es`, `-fr`, or `-it` (English plus one extra language)
    - `@famiglio/cspell-config/configs/polyglot` (English, German, Spanish, French, and Italian)
 
-4. Write `.config/cspell.yaml` and create an empty `.config/cspell/project-words.txt` if missing:
+4. Copy `.config/cspell.yaml` and the empty `.config/cspell/project-words.txt` from the package. If `.config/cspell.yaml` already exists, compare the two with `diff` and merge by hand. The file imports `recommended`: change the import if you chose another configuration.
 
-   ```yaml
-   $schema: https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json
-   version: '0.2'
-
-   import:
-     - '@famiglio/cspell-config/configs/recommended'
-
-   dictionaryDefinitions:
-     - name: project-words
-       path: './cspell/project-words.txt'
-       addWords: true
-
-   dictionaries:
-     - project-words
-
-   ignorePaths:
-     - '.config/cspell/**'
-     - 'docs/standards/**/!(*.local).md'
+   ```sh
+   mkdir -p .config/cspell
+   cp -n node_modules/@famiglio/cspell-config/assets/.config/cspell.yaml .config/cspell.yaml
+   cp -n node_modules/@famiglio/cspell-config/assets/.config/cspell/project-words.txt .config/cspell/project-words.txt
    ```
 
 5. Add the hidden and public scripts to `package.json`:

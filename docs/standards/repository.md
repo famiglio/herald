@@ -36,6 +36,37 @@ Bad:
 Run the app.
 ```
 
+### `readme-contents`
+
+`README.md` in the main folder **must** have a "Contents" section before its other sections, with a link to each of them.
+
+**Why:** people see at once what the page has, and go to the part that they need. The menu of GitHub is easy to miss, and other places, such as npm, do not have it.
+
+Good:
+
+```md
+# Button
+
+An accessible button for React.
+
+## Contents
+
+- [Set up](#set-up)
+- [License](#license)
+
+## Set up
+```
+
+Bad:
+
+```md
+# Button
+
+An accessible button for React.
+
+## Set up
+```
+
 ### `license-file`
 
 A repository **must** have a `LICENSE` file. A private one says who owns the code.
