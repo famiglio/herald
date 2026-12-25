@@ -222,6 +222,9 @@ importers:
       '@famiglio/prettier-config':
         specifier: ^7.0.0
         version: 7.0.0(prettier@3.10.3)
+      '@famiglio/rites':
+        specifier: ^0.10.0
+        version: 0.10.0
       '@famiglio/typescript-config':
         specifier: ^7.0.0
         version: 7.0.0(@typescript/typescript6@6.0.2)
@@ -833,6 +836,11 @@ packages:
         optional: true
       prettier-plugin-tailwindcss:
         optional: true
+
+  '@famiglio/rites@0.10.0':
+    resolution: {integrity: sha512-LytWsVwftU5l+kDVwIiIxYEZ8ZPxPCY0BdwARxyADzKgSqjBFlKpUZiLBtCdrAyWZl90XBlle7V7JMDEOwoCvQ==}
+    engines: {node: '>=26'}
+    hasBin: true
 
   '@famiglio/shared-spells@7.0.0':
     resolution: {integrity: sha512-IUkFFpUwmscv5OqZCSosu04hPXvfNbxI5qCMrytPJG6hiwqekeGQScFK7ky6XxHmDbr6afi0FgdJa96zY2Ytzg==}
@@ -3821,6 +3829,10 @@ snapshots:
       prettier-plugin-properties: 0.4.0(prettier@3.10.3)
       prettier-plugin-sh: 0.20.2(prettier@3.10.3)
       prettier-plugin-toml: 4.1.0(prettier@3.10.3)
+
+  '@famiglio/rites@0.10.0':
+    dependencies:
+      yaml: 2.9.1
 
   '@famiglio/shared-spells@7.0.0': {}
 
