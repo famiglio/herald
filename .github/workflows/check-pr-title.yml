@@ -19,6 +19,8 @@ env:
 jobs:
   pr-title:
     name: PR title
+    # An edit after the merge starts this too, when the branch can be gone.
+    if: github.event.pull_request.state == 'open'
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
