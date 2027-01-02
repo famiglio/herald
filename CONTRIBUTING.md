@@ -26,7 +26,7 @@ Thank you for your help with Herald.
 | `pnpm test:coverage`       | Runs the tests, and shows the coverage                   | No            |
 | `pnpm lint:commit`         | Checks the commit messages of the branch with Commitlint | No            |
 | `pnpm lint:spelling`       | Checks the spelling with CSpell                          | No            |
-| `pnpm validate:configs`    | Checks the configs of the tools, such as Lefthook        | No            |
+| `pnpm validate:configs`    | Checks Lefthook and Renovate. Downloads Renovate (large) | No            |
 | `pnpm commit`              | Writes a commit message with a prompt                    | No            |
 | `pnpm sync:fix:config:git` | Adds the spellbook Git settings to this clone            | Yes           |
 

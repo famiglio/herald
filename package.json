@@ -28,6 +28,7 @@
     ".cmd:git": "git",
     ".cmd:lefthook": "pnpm exec lefthook",
     ".cmd:prettier": "pnpm exec prettier --ignore-unknown",
+    ".cmd:renovate-config-validator": "pnpm --allow-build=core-js-pure,dtrace-provider,protobufjs,re2 dlx --package renovate renovate-config-validator --strict",
     ".cmd:tsc": "pnpm exec tsc",
     ".cmd:vitest": "pnpm exec vitest",
     "commit": "pnpm run .cmd:czg",
@@ -45,6 +46,7 @@
     "test": "pnpm run .cmd:vitest run",
     "test:coverage": "pnpm run .cmd:vitest run --coverage",
     "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
+    "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
     "validate:configs": "pnpm run --no-bail \"/^validate:config:/\""
   },
   "dependencies": {

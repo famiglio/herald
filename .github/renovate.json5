@@ -1,0 +1,107 @@
+// Renovate configuration for this project.
+// Documentation: https://docs.renovatebot.com/configuration-options/
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:recommended',
+    // Refresh the transitive dependencies in the lock file once a week.
+    ':maintainLockFilesWeekly',
+    // Pin the GitHub Actions to a commit SHA, with the version in a comment.
+    'helpers:pinGitHubActionDigests',
+  ],
+  // Times are in UTC.
+  schedule: ['before 6am on monday'],
+  labels: ['dependencies'],
+
+  // The installed agent skills belong to their own repositories, and the
+  // `skills` command updates them with skills-lock.json. Their files, such as
+  // the package.json, pnpm-workspace.yaml or Dockerfile in their assets, are
+  // templates for other projects, not dependencies of this one. An update
+  // there would also break the hash in skills-lock.json.
+  // Setting ignorePaths replaces the list of config:recommended, so its
+  // entries are repeated here.
+  ignorePaths: [
+    '**/node_modules/**',
+    '**/bower_components/**',
+    '**/vendor/**',
+    '**/examples/**',
+    '**/__tests__/**',
+    '**/test/**',
+    '**/tests/**',
+    '**/__fixtures__/**',
+    '.agents/skills/**',
+    '.claude/skills/**',
+  ],
+
+  // Titles and commits follow Conventional Commits, for example
+  // "build: update eslint to v10.18.0".
+  semanticCommits: 'enabled',
+  semanticCommitType: 'build',
+  semanticCommitScope: null,
+  commitMessageTopic: '{{depName}}',
+
+  // pnpm refuses to install versions younger than its minimumReleaseAge
+  // (1 day by default), so Renovate waits longer than that, and opens the pull
+  // request only once the versions are old enough.
+  minimumReleaseAge: '3 days',
+  internalChecksFilter: 'strict',
+  internalChecksAsSuccess: true,
+  prCreation: 'not-pending',
+
+  // Keep the ranges as they are written in package.json, and only bump them.
+  rangeStrategy: 'bump',
+
+  packageRules: [
+    {
+      description: 'Override the "chore" and "fix(deps)" types that config:recommended sets.',
+      matchPackageNames: ['*'],
+      semanticCommitType: 'build',
+      semanticCommitScope: null,
+    },
+    {
+      description: 'Keep engines: it says which versions the project supports, and a person decides that.',
+      matchDepTypes: ['engines'],
+      enabled: false,
+    },
+    {
+      description: 'Move to a new Node.js major by hand, together with engines.',
+      matchManagers: ['nvm'],
+      matchUpdateTypes: ['major'],
+      enabled: false,
+    },
+    {
+      description: 'Keep the major of @types/node equal to the major of .nvmrc.',
+      matchPackageNames: ['@types/node'],
+      matchUpdateTypes: ['major'],
+      enabled: false,
+    },
+    {
+      description: 'Hold TypeScript 6, the "typescript" alias that ESLint loads, below 6.1: typescript-eslint, which @famiglio/eslint-plugin uses, does not support a newer one. Remove once it does.',
+      matchPackageNames: ['@typescript/typescript6'],
+      allowedVersions: '<6.1.0',
+    },
+    {
+      description: 'Skip the nightly builds of TypeScript 7: only take betas, RCs and stable releases. Remove once @typescript/native is no longer an alias.',
+      // The dependency is an alias of the typescript package, so match the alias.
+      matchDepNames: ['@typescript/native'],
+      allowedVersions: '!/-dev\\./',
+    },
+    {
+      description: 'Workflow updates use the "ci" commit type.',
+      matchFileNames: ['.github/workflows/**'],
+      semanticCommitType: 'ci',
+    },
+    {
+      description: 'Group the non-major updates of the GitHub Actions.',
+      matchManagers: ['github-actions'],
+      matchUpdateTypes: ['minor', 'patch', 'digest', 'pinDigest'],
+      groupName: 'GitHub Actions',
+    },
+    {
+      description: 'Group the non-major updates of the npm packages.',
+      matchManagers: ['npm'],
+      matchUpdateTypes: ['minor', 'patch'],
+      groupName: 'npm non-major dependencies',
+    },
+  ],
+}

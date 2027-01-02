@@ -1,12 +1,12 @@
 # Dependabot security updates for herald.
 # Docs: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 #
-# The limit of 0 turns off the version updates. It does not limit the security
-# updates. The cooldown is for version updates only too: zizmor asks for it, in
-# case someone turns them on.
+# Renovate opens the version updates (see renovate.json5), so the limit of 0
+# turns them off here. It does not limit the security updates. The cooldown is
+# for version updates only too: zizmor asks for it, in case someone turns them on.
 #
-# Commit messages and titles have the types of our other repositories, without a
-# scope, for example "build: bump minimatch from 11.0.13 to 11.0.33". This is why
+# Commit messages and titles have the types that Renovate uses, without a scope,
+# for example "build: bump minimatch from 11.0.13 to 11.0.33". This is why
 # "include: scope" is left out. Do not set target-branch: these options would no
 # longer apply to the security updates.
 version: 2
