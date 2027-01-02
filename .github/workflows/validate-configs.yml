@@ -36,3 +36,6 @@ jobs:
 
       - name: Validate lefthook config file
         run: pnpm validate:config:lefthook
+
+      - name: Validate renovate config file
+        run: pnpm validate:config:renovate
